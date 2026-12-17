@@ -1,0 +1,731 @@
+
+/* GENERAL SETTINGS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(128, 201, 0, 0.055), transparent 24rem),
+        #101010;
+    color: white;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: #80c900;
+    color: #080808;
+}
+
+:focus-visible {
+    outline: 3px solid #80c900;
+    outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: "Rajdhani", "Arial Black", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+/* NAVIGATION BAR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 8, 8, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(128, 201, 0, 0.12);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+    transition: text-shadow 0.25s ease;
+}
+
+.logo:hover {
+    text-shadow: 0 0 8px rgba(128, 201, 0, 0.8), 0 0 18px rgba(128, 201, 0, 0.5);
+}
+
+.logo span,
+h1 span,
+h2 span,
+footer span {
+    color: #80c900;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -7px;
+    height: 2px;
+    background: #80c900;
+    box-shadow: 0 0 10px rgba(128, 201, 0, 0.8);
+    transition: right 0.25s ease;
+}
+
+nav a:hover {
+    color: #80c900;
+    text-shadow: 0 0 12px rgba(128, 201, 0, 0.55);
+}
+
+nav a:hover::after,
+nav a[aria-current="page"]::after {
+    right: 0;
+}
+
+nav a[aria-current="page"] {
+    color: #80c900;
+}
+
+/* HERO SECTION */
+.hero {
+    --hero-image: url("images/Ninja-ZX25RR-photo.jpg");
+    min-height: 450px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-color: #101010;
+    background-image:
+        linear-gradient(90deg, rgba(16, 16, 16, 0.98) 15%, rgba(16, 16, 16, 0.82) 52%, rgba(16, 16, 16, 0.28)),
+        var(--hero-image);
+    background-size: cover;
+    background-position: center 54%;
+    border-bottom: 1px solid rgba(128, 201, 0, 0.12);
+}
+
+.hero--entry {
+    --hero-image: url("images/images.jpg");
+}
+
+.hero--home {
+    --hero-image: url("images/fastest-motorcycles-title (1).jpg");
+}
+
+.hero--about {
+    --hero-image: url("images/Kawasaki_Ninja_H2.jpg");
+}
+
+.hero--gallery {
+    --hero-image: url("images/collection.jpg");
+    background-position: center 70%;
+}
+
+.hero--contact {
+    --hero-image: linear-gradient(135deg, #101010, #252525);
+}
+
+.hero--midrange {
+    --hero-image: url("images/midrangess.webp");
+}
+
+.hero--technology {
+    --hero-image: url("images/parts.jpg");
+}
+
+.hero--performance {
+    --hero-image: url("images/nenja.avif");
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle,
+.section-label {
+    color: #80c900;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin: 20px 0;
+    text-transform: uppercase;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 span,
+.intro h2 span,
+.section-heading h2 span {
+    text-shadow: 0 0 22px rgba(128, 201, 0, 0.2);
+}
+
+.hero p {
+    margin-bottom: 20px;
+    color: #dddddd;
+    max-width: 590px;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #80c900;
+    color: black;
+    padding: 13px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    box-shadow: 0 0 0 rgba(128, 201, 0, 0);
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    background-color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(128, 201, 0, 0.32), 0 0 18px rgba(128, 201, 0, 0.24);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* INTRODUCTION */
+.intro {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.intro h2,
+.intro h1 {
+    font-size: clamp(32px, 4vw, 42px);
+    margin: 15px 0;
+}
+
+.intro p {
+    max-width: 750px;
+    margin: 10px auto;
+}
+
+/* CATALOG */
+.catalog {
+    padding: 60px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 42px);
+    margin-top: 8px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 36px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.entry-level-grid {
+    max-width: 300px;
+}
+
+.product-card {
+    background-color: #1c1c1c;
+    border: 1px solid #343434;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: #80c900;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.38), 0 0 24px rgba(128, 201, 0, 0.18);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: clamp(220px, 22vw, 280px);
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+    background: linear-gradient(145deg, #252525, #151515);
+    padding: 18px;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.035);
+    filter: drop-shadow(0 12px 16px rgba(128, 201, 0, 0.12));
+}
+
+.product-card h3 {
+    color: #80c900;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.product-card p {
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+.feature-card {
+    min-height: 220px;
+    padding: 30px;
+    border-top: 3px solid #80c900;
+}
+
+.feature-card h3 {
+    margin: 12px 0;
+    font-size: 24px;
+    letter-spacing: 0.3px;
+}
+
+.feature-number {
+    display: block;
+    color: #80c900;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+.product-info {
+    padding: 18px 22px 22px;
+}
+
+.product-info h3 {
+    color: #80c900;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.product-info p {
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.price-tag {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 14px 0 16px;
+    padding: 10px 12px;
+    border-left: 3px solid #80c900;
+    border-radius: 0 6px 6px 0;
+    background: rgba(128, 201, 0, 0.08);
+}
+
+.price-tag span {
+    color: #bdbdbd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.price-tag strong {
+    color: #b8ff5a;
+    font-family: "Rajdhani", "Arial Black", sans-serif;
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.category {
+    color: #80c900;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.product-info p {
+    margin-bottom: 10px;
+}
+
+.spec-list {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    list-style: none;
+}
+
+.spec-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: #cccccc;
+    font-size: 13px;
+}
+
+.spec-list strong {
+    color: #ffffff;
+}
+
+.category {
+    color: #80c900;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-info a {
+    color: #80c900;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.product-info a:hover {
+    color: white;
+    text-shadow: 0 0 12px rgba(128, 201, 0, 0.75);
+}
+
+/* FOOTER */
+footer {
+    background-color: #080808;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.copyright {
+    color: #888;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    header {
+        position: static;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 5%;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 6px 12px;
+    }
+
+    nav a {
+        padding: 5px 2px;
+        font-size: 11px;
+    }
+
+    nav a::after {
+        bottom: 0;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 54px 7%;
+        background-image:
+            linear-gradient(90deg, rgba(16, 16, 16, 0.96), rgba(16, 16, 16, 0.72)),
+            var(--hero-image);
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 9vw, 48px);
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 12px 18px;
+        font-size: 12px;
+    }
+
+    .intro {
+        padding: 52px 7%;
+    }
+
+    .catalog {
+        padding: 48px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 26px;
+    }
+
+    .product-grid {
+        gap: 22px;
+    }
+
+    .product-card img {
+        height: 240px;
+        padding: 14px;
+    }
+
+    .product-info {
+        padding: 16px 18px 20px;
+    }
+
+    .product-info h3 {
+        font-size: 21px;
+    }
+
+    .price-tag {
+        margin: 12px 0 14px;
+    }
+
+    footer {
+        padding: 28px 15px;
+    }
+
+}
+
+@media (max-width: 420px) {
+    header {
+        padding: 12px 4%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        column-gap: 8px;
+        row-gap: 4px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 360px;
+        padding: 46px 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 10vw, 42px);
+    }
+
+    .catalog {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .product-grid {
+        gap: 18px;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+    .product-info {
+        padding: 15px 16px 18px;
+    }
+
+}
+
+/* REFERENCES PAGE */
+
+.references-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.references-intro {
+    padding: 70px 8% 38px;
+}
+
+.references-intro .section-label {
+    margin-bottom: 10px;
+}
+
+.references-section h1 {
+    color: #80c900;
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-shadow: 0 0 24px rgba(128, 201, 0, 0.2);
+}
+
+.references-section p {
+    color: #cccccc;
+    line-height: 1.8;
+}
+
+.references-intro > p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.references-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.reference-card {
+    background: linear-gradient(145deg, #1d1d1d, #141414);
+    border: 1px solid #333;
+    border-top: 2px solid #80c900;
+    border-radius: 12px;
+    padding: 28px;
+    text-align: left;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reference-card:hover {
+    transform: translateY(-4px);
+    border-color: #80c900;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(128, 201, 0, 0.13);
+}
+
+.reference-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #80c900;
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.reference-card h2::before {
+    content: "";
+    width: 4px;
+    height: 26px;
+    flex: 0 0 auto;
+    border-radius: 4px;
+    background: #80c900;
+    box-shadow: 0 0 12px rgba(128, 201, 0, 0.55);
+}
+
+.reference-card p {
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.reference-card p:last-child {
+    border-bottom: 0;
+}
+
+.reference-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #f5f5f5;
+}
+
+.reference-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #9be327;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.reference-card a::after {
+    content: "\2197";
+    font-size: 0.85em;
+    transition: transform 0.2s ease;
+}
+
+.reference-card a:hover {
+    color: white;
+    text-shadow: 0 0 10px rgba(128, 201, 0, 0.6);
+}
+
+.reference-card a:hover::after {
+    transform: translate(2px, -2px);
+}
+
+.references-grid .reference-card:last-child {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .references-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .references-grid .reference-card:last-child {
+        grid-column: auto;
+    }
+
+    .references-section {
+        padding: 44px 6%;
+    }
+
+    .references-intro {
+        padding-top: 52px;
+        padding-bottom: 30px;
+    }
+
+    .reference-card h2 {
+        font-size: 23px;
+    }
+
+    .reference-card {
+        padding: 22px;
+    }
+}
